@@ -1719,16 +1719,16 @@ document.querySelectorAll('.charwrap[data-i]').forEach(c=>{
  /* 7 Proof: three merged badges with PR numbers orbiting, merge paths
     converging into the trophy, confetti stars bursting */
  function(c,W,H,cx,cy,R,t){const nums=['5344','540','8022'];
-   for(let k=0;k<3;k++){const[x,y,s]=orbitPos(cx,cy,R*.94,t,.7,k*2.094,.5);
+   for(let k=0;k<3;k++){const[x,y,s]=orbitPos(cx,cy,Math.min(R*1.24,W*.42),t,.7,k*2.094,.72);
     const f=((t*.45)+k/3)%1;
     c.strokeStyle=GRN;c.lineWidth=1.3;c.globalAlpha=.22;c.setLineDash([3,5]);
     c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(cx,cy-R*.9,cx,cy+R*.34);c.stroke();
     c.setLineDash([]);c.globalAlpha=1;
     dot(c,x+(cx-x)*f,y+(cy+R*.34-y)*f-Math.sin(f*Math.PI)*R*.3,2.6,GRN,.95);
-    const sc=.85+.15*s;
-    dot(c,x,y,R*.125*sc,GRN,.2);ring(c,x,y,R*.125*sc,GRN,.95,1.7);
-    tick(c,x,y-R*.028*sc,R*.1*sc,WHT,.98);
-    c.globalAlpha=.95;c.fillStyle=WHT;c.font='700 '+Math.round(R*.072*sc)+'px Inter,system-ui,sans-serif';
+    const sc=.8+.2*s,dep=.62+.38*((s+1)/2);
+    dot(c,x,y,R*.125*sc,'#000',.72*dep);dot(c,x,y,R*.125*sc,GRN,.2*dep);ring(c,x,y,R*.125*sc,GRN,.95*dep,1.7);
+    tick(c,x,y-R*.028*sc,R*.1*sc,WHT,.98*dep);
+    c.globalAlpha=.95*dep;c.fillStyle=WHT;c.font='700 '+Math.round(R*.072*sc)+'px Inter,system-ui,sans-serif';
     c.textAlign='center';c.textBaseline='middle';c.fillText(nums[k],x,y+R*.062*sc);c.globalAlpha=1}
    const mp=(t*.45)%1;
    if(mp>.9)ring(c,cx,cy+R*.34,R*.1+(mp-.9)*R*2.2,AMBER,(1-mp)*8,1.6)
